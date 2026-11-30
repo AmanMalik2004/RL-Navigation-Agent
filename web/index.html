@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GridPilot</title>
+  <meta name="description" content="Watch reinforcement learning agents learn to fly a grid. The Python runs in your browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070b12'/%3E%3Cpath d='M16 4 L26 27 L16 21 L6 27 Z' fill='%23ff5ce1'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- B612 is the typeface Airbus commissioned for cockpit displays -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="glare">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 L27 28 L16 22 L5 28 Z"/></svg>
+      <div><h1>GRIDPILOT</h1><p>reinforcement learning, flown live</p></div>
+    </div>
+    <div class="annunciators" role="status">
+      <span class="lamp" id="lamp-engine">PYTHON</span>
+      <span class="lamp" id="lamp-mode">STANDBY</span>
+      <span class="lamp" id="lamp-terrain" hidden>NO ROUTE EXISTS</span>
+    </div>
+  </header>
+
+  <p class="message" id="message" role="status">Starting Python in your browser…</p>
+
+  <main class="deck">
+    <section class="panel nd" aria-label="Navigation display">
+      <header class="cap"><h2>NAV DISPLAY</h2><span id="map-name"></span></header>
+      <div class="screen"><canvas id="map" aria-label="Grid map. Use the paint tools to change it."></canvas></div>
+      <div class="layers">
+        <fieldset>
+          <legend>Shade</legend>
+          <label><input type="radio" name="shade" value="value" checked> value</label>
+          <label><input type="radio" name="shade" value="visits"> visits</label>
+          <label><input type="radio" name="shade" value="none"> none</label>
+        </fieldset>
+        <fieldset>
+          <legend>Show</legend>
+          <label><input type="checkbox" id="show-policy" checked> headings</label>
+          <label class="learned"><input type="checkbox" id="show-route" checked> learned route</label>
+          <label class="shortest"><input type="checkbox" id="show-shortest" checked> shortest route</label>
+        </fieldset>
+        <fieldset class="paint">
+          <legend>Paint the map</legend>
+          <label><input type="radio" name="tool" value="wall" checked> wall</label>
+          <label><input type="radio" name="tool" value="hazard"> hazard</label>
+          <label><input type="radio" name="tool" value="free"> clear</label>
+          <label><input type="radio" name="tool" value="start"> start</label>
+          <label><input type="radio" name="tool" value="goal"> goal</label>
+        </fieldset>
+      </div>
+    </section>
+
+    <aside class="controls">
+      <section class="panel">
+        <header class="cap"><h2>AUTOPILOT</h2></header>
+        <div class="keys">
+          <button class="key engage" id="engage" disabled>ENGAGE TRAINING</button>
+          <button class="key" id="step" disabled>ONE EPISODE</button>
+          <button class="key fly" id="fly" disabled>FLY THE ROUTE</button>
+          <button class="key" id="reset" disabled>WIPE MEMORY</button>
+        </div>
+        <label class="field">Training speed <input type="range" id="speed" min="0" max="3" value="2"><output id="speed-out"></output></label>
+        <label class="field">Stop after <input type="number" id="target" min="50" max="20000" step="50" value="1000"> episodes</label>
+      </section>
+
+      <section class="panel">
+        <header class="cap"><h2>FLIGHT COMPUTER</h2></header>
+        <label class="field">Algorithm
+          <select id="algorithm">
+            <option value="q-learning">Q-learning</option>
+            <option value="sarsa">SARSA</option>
+            <option value="expected-sarsa">Expected SARSA</option>
+            <option value="double-q">Double Q-learning</option>
+            <option value="dyna-q">Dyna-Q (plans ahead)</option>
+          </select>
+        </label>
+        <label class="field">Reward shaping
+          <select id="shaping">
+            <option value="potential">Potential-based (safe)</option>
+            <option value="distance">Distance penalty (version 1)</option>
+            <option value="none">None</option>
+          </select>
+        </label>
+        <label class="field">Learning rate α <input type="range" id="alpha" min="0.05" max="1" step="0.05" value="0.15"><output></output></label>
+        <label class="field">Discount γ <input type="range" id="gamma" min="0.8" max="1" step="0.005" value="0.99"><output></output></label>
+        <label class="field">Exploration decay <input type="range" id="epsilon_decay" min="0.98" max="1" step="0.001" value="0.997"><output></output></label>
+        <p class="hint">Changing any of these wipes the agent’s memory.</p>
+      </section>
+
+      <section class="panel">
+        <header class="cap"><h2>TERRAIN</h2></header>
+        <label class="field">Map
+          <select id="preset">
+            <option value="random">Random obstacles</option>
+            <option value="maze">Maze</option>
+            <option value="cliff">Cliff walk</option>
+            <option value="trap">Trap (closer is not better)</option>
+            <option value="open">Open field</option>
+          </select>
+        </label>
+        <div class="pair">
+          <label class="field">Rows <input type="number" id="rows" min="4" max="30" value="10"></label>
+          <label class="field">Columns <input type="number" id="cols" min="5" max="30" value="10"></label>
+        </div>
+        <label class="field">Obstacles <input type="range" id="density" min="0" max="0.4" step="0.05" value="0.2"><output></output></label>
+        <label class="field">Crosswind (slip) <input type="range" id="slip" min="0" max="0.4" step="0.05" value="0"><output></output></label>
+        <div class="pair">
+          <label class="field">Seed <input type="number" id="seed" min="0" placeholder="random"></label>
+          <button class="key" id="new-map" disabled>NEW MAP</button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="instruments" aria-label="Instruments">
+      <div class="gauge"><span>EPISODE</span><strong id="i-episode">0</strong><small id="i-algorithm"></small></div>
+      <div class="gauge"><span>ARRIVALS, LAST 100</span><strong id="i-arrivals">--</strong><small>while still exploring</small></div>
+      <div class="gauge"><span>EXPLORATION ε</span><strong id="i-epsilon">1.00</strong><div class="tape"><i id="i-epsilon-bar"></i></div></div>
+      <div class="gauge"><span>ROUTE / SHORTEST</span><strong><em id="i-route">--</em> / <b id="i-shortest">--</b></strong><small id="i-verdict">not learned yet</small></div>
+    </section>
+
+    <section class="panel recorder">
+      <header class="cap">
+        <h2>FLIGHT RECORDER</h2>
+        <button class="key small" id="keep" disabled>KEEP THIS TRACE</button>
+      </header>
+      <p class="hint">Steps per episode, averaged over 25 episodes (log scale): lower is better. Keep a trace, change a setting, and compare on the same map.</p>
+      <div class="legend" id="legend"></div>
+      <svg id="chart" viewBox="0 0 900 230" role="img" aria-label="Steps per episode over training"></svg>
+    </section>
+
+    <section class="panel logbook">
+      <header class="cap"><h2>LOGBOOK</h2><span>experiments run ahead of time</span></header>
+      <div id="logbook"><p class="hint">No results found.</p></div>
+    </section>
+  </main>
+
+  <footer>Every number on the instruments comes from the same Python package the tests run, executed in your browser by Pyodide.</footer>
+  <div class="tooltip" id="tooltip" hidden></div>
+</body>
+</html>

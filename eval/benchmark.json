@@ -1,0 +1,247 @@
+{
+ "generated": "2026-11-29",
+ "shaping_effect": [
+  {
+   "maps_kind": "random 10x10",
+   "shaping": "none",
+   "maps": 200,
+   "never_arrives": 0,
+   "longer_route": 0,
+   "mean_extra_steps": 0
+  },
+  {
+   "maps_kind": "random 10x10",
+   "shaping": "distance",
+   "maps": 200,
+   "never_arrives": 0,
+   "longer_route": 0,
+   "mean_extra_steps": 0
+  },
+  {
+   "maps_kind": "random 10x10",
+   "shaping": "potential",
+   "maps": 200,
+   "never_arrives": 0,
+   "longer_route": 0,
+   "mean_extra_steps": 0
+  },
+  {
+   "maps_kind": "maze 5x5 to 25x25",
+   "shaping": "none",
+   "maps": 220,
+   "never_arrives": 0,
+   "longer_route": 0,
+   "mean_extra_steps": 0
+  },
+  {
+   "maps_kind": "maze 5x5 to 25x25",
+   "shaping": "distance",
+   "maps": 220,
+   "never_arrives": 8,
+   "longer_route": 0,
+   "mean_extra_steps": 0
+  },
+  {
+   "maps_kind": "maze 5x5 to 25x25",
+   "shaping": "potential",
+   "maps": 220,
+   "never_arrives": 0,
+   "longer_route": 0,
+   "mean_extra_steps": 0
+  }
+ ],
+ "cliff": [
+  {
+   "algorithm": "q-learning",
+   "seeds": 20,
+   "episodes": 500,
+   "return_while_training": -11.2,
+   "arrived": 20,
+   "route_length": 13.0
+  },
+  {
+   "algorithm": "sarsa",
+   "seeds": 20,
+   "episodes": 500,
+   "return_while_training": -11.1,
+   "arrived": 19,
+   "route_length": 17
+  },
+  {
+   "algorithm": "expected-sarsa",
+   "seeds": 20,
+   "episodes": 500,
+   "return_while_training": -7.1,
+   "arrived": 20,
+   "route_length": 15.0
+  }
+ ],
+ "learners": [
+  {
+   "algorithm": "q-learning",
+   "shaping": "none",
+   "maps": 20,
+   "episodes": 600,
+   "reached": 20,
+   "optimal": 20,
+   "found_optimal": 20,
+   "median_episodes": 30.0,
+   "mean_return": -53.1
+  },
+  {
+   "algorithm": "q-learning",
+   "shaping": "distance",
+   "maps": 20,
+   "episodes": 600,
+   "reached": 20,
+   "optimal": 20,
+   "found_optimal": 20,
+   "median_episodes": 30.0,
+   "mean_return": -52.0
+  },
+  {
+   "algorithm": "q-learning",
+   "shaping": "potential",
+   "maps": 20,
+   "episodes": 600,
+   "reached": 20,
+   "optimal": 20,
+   "found_optimal": 20,
+   "median_episodes": 10.0,
+   "mean_return": -49.0
+  },
+  {
+   "algorithm": "sarsa",
+   "shaping": "none",
+   "maps": 20,
+   "episodes": 600,
+   "reached": 20,
+   "optimal": 20,
+   "found_optimal": 20,
+   "median_episodes": 55.0,
+   "mean_return": -64.3
+  },
+  {
+   "algorithm": "sarsa",
+   "shaping": "distance",
+   "maps": 20,
+   "episodes": 600,
+   "reached": 20,
+   "optimal": 20,
+   "found_optimal": 20,
+   "median_episodes": 60.0,
+   "mean_return": -63.2
+  },
+  {
+   "algorithm": "sarsa",
+   "shaping": "potential",
+   "maps": 20,
+   "episodes": 600,
+   "reached": 20,
+   "optimal": 18,
+   "found_optimal": 20,
+   "median_episodes": 20.0,
+   "mean_return": -57.8
+  },
+  {
+   "algorithm": "expected-sarsa",
+   "shaping": "none",
+   "maps": 20,
+   "episodes": 600,
+   "reached": 20,
+   "optimal": 20,
+   "found_optimal": 20,
+   "median_episodes": 65.0,
+   "mean_return": -62.6
+  },
+  {
+   "algorithm": "expected-sarsa",
+   "shaping": "distance",
+   "maps": 20,
+   "episodes": 600,
+   "reached": 20,
+   "optimal": 20,
+   "found_optimal": 20,
+   "median_episodes": 60.0,
+   "mean_return": -60.4
+  },
+  {
+   "algorithm": "expected-sarsa",
+   "shaping": "potential",
+   "maps": 20,
+   "episodes": 600,
+   "reached": 20,
+   "optimal": 18,
+   "found_optimal": 20,
+   "median_episodes": 10.0,
+   "mean_return": -54.7
+  },
+  {
+   "algorithm": "double-q",
+   "shaping": "none",
+   "maps": 20,
+   "episodes": 600,
+   "reached": 20,
+   "optimal": 20,
+   "found_optimal": 20,
+   "median_episodes": 50.0,
+   "mean_return": -57.7
+  },
+  {
+   "algorithm": "double-q",
+   "shaping": "distance",
+   "maps": 20,
+   "episodes": 600,
+   "reached": 20,
+   "optimal": 20,
+   "found_optimal": 20,
+   "median_episodes": 30.0,
+   "mean_return": -56.6
+  },
+  {
+   "algorithm": "double-q",
+   "shaping": "potential",
+   "maps": 20,
+   "episodes": 600,
+   "reached": 20,
+   "optimal": 20,
+   "found_optimal": 20,
+   "median_episodes": 10.0,
+   "mean_return": -49.8
+  },
+  {
+   "algorithm": "dyna-q",
+   "shaping": "none",
+   "maps": 20,
+   "episodes": 600,
+   "reached": 20,
+   "optimal": 20,
+   "found_optimal": 20,
+   "median_episodes": 10.0,
+   "mean_return": -48.6
+  },
+  {
+   "algorithm": "dyna-q",
+   "shaping": "distance",
+   "maps": 20,
+   "episodes": 600,
+   "reached": 20,
+   "optimal": 20,
+   "found_optimal": 20,
+   "median_episodes": 10.0,
+   "mean_return": -48.1
+  },
+  {
+   "algorithm": "dyna-q",
+   "shaping": "potential",
+   "maps": 20,
+   "episodes": 600,
+   "reached": 20,
+   "optimal": 20,
+   "found_optimal": 20,
+   "median_episodes": 10.0,
+   "mean_return": -48.9
+  }
+ ],
+ "seconds": 143
+}
